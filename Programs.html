@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Second Start Initiative — Programs</title>
+<style>
+  /* ===== Variables / Palette ===== */
+  :root{
+    --deep-olive: #28443f;          /* primary dark */
+    --lemon-yellow: #F6E78B;       /* soft lemon */
+    --vanilla: #F3E6C9;            /* light warm */
+    --sun-orange: #FF6B35;         /* accent orange */
+    --brick-red: #D64545;          /* danger / emphasis */
+    --sea-mist: #78C2B6;           /* light teal */
+    --cool-teal: #2FB5A3;          /* secondary accent */
+    --glass-bg: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --glass-strong: rgba(255,255,255,0.12);
+    --text-weak: rgba(255,255,255,0.85);
+    --muted: rgba(255,255,255,0.6);
+    --shadow: 0 12px 40px rgba(16,18,20,0.45);
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --ease: cubic-bezier(.2,.9,.3,1);
+  }
+
+  /* ===== Base ===== */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#fff; background:#000; -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale; overflow-x:hidden;
+  }
+
+  /* ===== Background image layer (pic4.jpg) ===== */
+  .bg {
+    position:fixed; inset:0; z-index:-3;
+    background: url('pic4.jpg') center/cover no-repeat;
+    filter: contrast(0.95) saturate(0.95) brightness(0.62);
+  }
+  .bg-overlay {
+    position:fixed; inset:0; background: linear-gradient(180deg, rgba(8,9,10,0.18), rgba(0,0,0,0.45));
+    z-index:-2;
+  }
+
+  /* ===== Navigation / glassmorphic bar ===== */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1rem 3.5%; gap:1rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+    backdrop-filter: blur(18px) saturate(120%);
+    border-bottom:1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+  }
+  .logo{
+    display:flex; align-items:center; gap:.75rem; font-weight:800;
+    font-size:1.25rem; letter-spacing:.6px;
+  }
+  .logo-mark{
+    width:46px;height:46px;border-radius:12px;
+    background: linear-gradient(135deg,var(--cool-teal),var(--deep-olive));
+    display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;
+    box-shadow: 0 6px 20px rgba(43,50,48,0.35);
+  }
+  .logo-text{ color:var(--vanilla); font-size:1rem }
+
+  /* menu icon (three dots) */
+  .menu-icon{
+    position:relative; display:flex; align-items:center; gap:8px; cursor:pointer;
+    padding:8px;border-radius:12px;
+    background: rgba(255,255,255,0.02);
+    transition:transform .18s var(--ease), background .18s var(--ease);
+  }
+  .menu-icon:hover{ transform:translateY(-2px) scale(1.02); background: rgba(255,255,255,0.04); }
+  .menu-icon span{ width:7px;height:7px;border-radius:50%; background:#fff; opacity:.95; display:block; }
+
+  /* dropdown */
+  .dropdown{
+    position: absolute; top:70px; right:3.5%; min-width:220px;
+    background: var(--glass-bg); border:1px solid var(--glass-border); border-radius:14px;
+    padding:.6rem 0; box-shadow:0 8px 30px rgba(0,0,0,0.45);
+    transform-origin:top right; transform: translateY(-6px) scale(.98); opacity:0; pointer-events:none;
+    transition: all .22s var(--ease);
+    z-index:1100;
+  }
+  .dropdown.active{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+  .dropdown a{
+    display:block; padding:.75rem 1rem; text-decoration:none; color:var(--text-weak); font-weight:600;
+  }
+  .dropdown a:hover{ background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03)); color:var(--sun-orange) }
+
+  /* ===== Page header / hero for Programs ===== */
+  header.page-hero{
+    min-height:30vh; display:flex; align-items:center; padding:6.5rem 6% 3rem; gap:2rem;
+  }
+  .hero-card{
+    width:100%; max-width:1100px; margin:0 auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border:1px solid var(--glass-border); border-radius:24px; padding:28px;
+    display:flex; gap:20px; align-items:center; justify-content:space-between;
+    box-shadow: var(--shadow); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(16px);
+  }
+  .hero-left{ max-width:66%; }
+  .hero-left h1{ font-size:2.05rem; color:var(--vanilla); line-height:1.05; margin-bottom:.6rem }
+  .hero-left p{ color:var(--muted); font-size:1rem; margin-bottom:.75rem }
+  .hero-tags{ display:flex; gap:.5rem; flex-wrap:wrap }
+  .tag{
+    padding:.45rem .6rem; border-radius:999px; font-weight:700; font-size:.85rem;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03); color:var(--lemon-yellow)
+  }
+  .hero-cta{ display:flex; gap:1rem; align-items:center }
+  .cta-btn{
+    padding:.8rem 1.2rem; border-radius:12px; border:none; cursor:pointer; font-weight:800;
+    background: linear-gradient(135deg,var(--sun-orange),#FF9A5E); color:#fff; box-shadow:0 10px 30px rgba(255,107,53,0.18);
+    transition: transform .18s var(--ease);
+  }
+  .cta-ghost{
+    padding:.6rem .9rem; border-radius:12px; border:1px solid rgba(255,255,255,0.08);
+    background:transparent; color:var(--vanilla); font-weight:700; cursor:pointer;
+  }
+  .cta-btn:hover{ transform: translateY(-3px) }
+  .cta-ghost:hover{ transform: translateY(-2px); background: rgba(255,255,255,0.02) }
+
+  /* ===== Programs grid ===== */
+  main{ padding:2rem 6% 6rem; }
+  .grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; max-width:1200px; margin:18px auto 0;
+  }
+
+  /* program card base */
+  .program{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border:1px solid var(--glass-border); border-radius:18px; padding:20px; overflow:hidden;
+    box-shadow: 0 12px 30px rgba(9,11,12,0.55);
+    transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+    position:relative; min-height:150px;
+  }
+  .program:hover{ transform: translateY(-8px); box-shadow: 0 22px 45px rgba(9,11,12,0.6) }
+  .program-top{ display:flex; gap:14px; align-items:center; }
+  .program-icon{
+    width:70px;height:70px;border-radius:12px;flex:0 0 70px;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;
+    background: linear-gradient(135deg,var(--cool-teal),var(--deep-olive));
+    box-shadow:0 8px 25px rgba(40,68,63,0.28);
+  }
+  .program-title{ font-weight:800; color:var(--vanilla); font-size:1.05rem; }
+  .program-sub{ color:var(--muted); font-size:.9rem; margin-top:6px }
+
+  /* expandable detail area */
+  .program-body{
+    margin-top:14px; color:var(--text-weak); font-size:.96rem; line-height:1.45;
+    max-height:0; overflow:hidden; transition: max-height .34s var(--ease), opacity .28s var(--ease);
+    opacity:0;
+  }
+  .program.expanded .program-body{ opacity:1; max-height:420px; }
+
+  /* actions row */
+  .program-actions{ display:flex; gap:.5rem; margin-top:14px; align-items:center; flex-wrap:wrap }
+  .pill{
+    padding:.45rem .75rem; border-radius:999px; font-weight:700; font-size:.82rem;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03); color:var(--lemon-yellow);
+  }
+  .btn-small{
+    display:inline-flex; align-items:center; gap:.5rem; padding:.55rem .8rem; border-radius:10px;
+    border:none; cursor:pointer; font-weight:800; font-size:.9rem; background:var(--sea-mist); color:#053;
+  }
+  .btn-ghost{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--vanilla); padding:.5rem .8rem; border-radius:10px }
+
+  /* program badges */
+  .badge {
+    position:absolute; top:12px; right:12px; padding:.35rem .6rem; border-radius:999px;
+    font-weight:800; font-size:.78rem; color:#072; background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+  }
+
+  /* ===== Footer-ish callout ===== */
+  .callout{
+    margin:36px auto 0; max-width:1100px; border-radius:18px; padding:18px;
+    background: linear-gradient(90deg, rgba(47,181,163,0.06), rgba(40,68,63,0.03));
+    border:1px solid rgba(255,255,255,0.03); display:flex; gap:16px; align-items:center; justify-content:space-between;
+  }
+  .callout p{ color:var(--vanilla); font-weight:700 }
+  .callout .call-cta{ display:flex; gap:12px }
+
+  /* ===== Responsive ===== */
+  @media (max-width:1100px){
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+    .hero-left{ max-width:60% }
+  }
+  @media (max-width:720px){
+    nav{ padding:1rem 4% }
+    .grid{ grid-template-columns: 1fr; gap:14px }
+    header.page-hero{ padding:5.2rem 4% 2rem }
+    .hero-left{ max-width:100% }
+    .hero-card{ flex-direction:column; gap:12px; align-items:flex-start }
+    .hero-left h1{ font-size:1.35rem }
+  }
+  /* small accessibility focus */
+  :focus{ outline: 3px solid rgba(255,255,255,0.06); outline-offset:3px; border-radius:8px; }
+</style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg" role="img" aria-label="Programs background image"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo" aria-hidden="false">
+      <div class="logo-mark" aria-hidden="true">SSI</div>
+      <div>
+        <div class="logo-text">Second Start</div>
+        <div style="font-size:.72rem;color:var(--muted); margin-top:3px">Initiative — Programs</div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px;">
+      <button class="cta-ghost" onclick="location.href='get-involved.html'">Get Involved</button>
+      <div id="menuIcon" class="menu-icon" aria-expanded="false" aria-controls="dropdown" role="button" tabindex="0" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dropdown -->
+  <div id="dropdown" class="dropdown" role="menu" aria-hidden="true">
+    <a href="home.html" role="menuitem">Home</a>
+    <a href="about.html" role="menuitem">About</a>
+    <a href="programs.html" role="menuitem">Programs</a>
+    <a href="get-involved.html" role="menuitem">Get Involved</a>
+    <a href="testimonials.html" role="menuitem">Testimonials</a>
+    <a href="contact.html" role="menuitem">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <header class="page-hero" role="banner" aria-labelledby="programs-title">
+    <div class="hero-card" role="region" aria-label="Programs overview">
+      <div class="hero-left">
+        <h1 id="programs-title">Programs that create real second starts</h1>
+        <p>We run focused, measurable programs that support care leavers with housing, skills, jobs, counseling and micro-enterprise. Explore each program to see outcomes, how to join and impact statistics.</p>
+        <div class="hero-tags" aria-hidden="true">
+          <div class="tag">Housing & Shelter</div>
+          <div class="tag">Skills & Jobs</div>
+          <div class="tag">Counseling</div>
+        </div>
+      </div>
+
+      <div class="hero-cta" role="group" aria-label="Hero actions">
+        <button class="cta-btn" onclick="document.getElementById('cta-vol').scrollIntoView({behavior:'smooth'});" aria-label="Volunteer">Volunteer</button>
+        <button class="cta-ghost" onclick="location.href='get-involved.html'">How to Help</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Programs Grid -->
+  <main role="main" aria-labelledby="programs-title">
+    <section class="grid" aria-label="Programs list">
+
+      <!-- Program 1 -->
+      <article class="program" id="p-1" tabindex="0" aria-labelledby="p1-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">🏠</div>
+          <div>
+            <div class="program-title" id="p1-title">Transitional Housing</div>
+            <div class="program-sub">Safe, temporary homes while young adults stabilise.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>We provide furnished transitional housing with life-skill coaching, tenancy training, and on-site mentorship. Each resident receives a personalised support plan and 6–12 months of shelter with follow-up placement services.</p>
+          <div class="program-actions">
+            <div class="pill">Shelter + Support</div>
+            <button class="btn-small" onclick="openProgramApply('Transitional Housing')">Apply / Refer</button>
+            <button class="btn-ghost" onclick="showImpact('housing')">View Impact</button>
+          </div>
+        </div>
+        <div class="badge">Priority</div>
+      </article>
+
+      <!-- Program 2 -->
+      <article class="program" id="p-2" tabindex="0" aria-labelledby="p2-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">🛠️</div>
+          <div>
+            <div class="program-title" id="p2-title">Skills Development</div>
+            <div class="program-sub">Practical trade & digital training leading to certifications.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>Short, industry-led bootcamps and apprenticeships in trades (plumbing, electrical, carpentry) and digital skills (web, mobile, UX). We partner with local employers for internships and placement pathways.</p>
+          <div class="program-actions">
+            <div class="pill">Certificates</div>
+            <button class="btn-small" onclick="openProgramApply('Skills Development')">Enroll</button>
+            <button class="btn-ghost" onclick="showImpact('skills')">View Outcomes</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Program 3 -->
+      <article class="program" id="p-3" tabindex="0" aria-labelledby="p3-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">💼</div>
+          <div>
+            <div class="program-title" id="p3-title">Job Placement</div>
+            <div class="program-sub">Bridging employers to care-leaver talent pools.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>We work with SMEs and corporates to place trained young adults in entry-level roles. Our placement package includes resume workshops, interview coaching, and employer follow-up for 3 months.</p>
+          <div class="program-actions">
+            <div class="pill">Employer Partners</div>
+            <button class="btn-small" onclick="openProgramApply('Job Placement')">Refer Candidate</button>
+            <button class="btn-ghost" onclick="showImpact('jobs')">Placement Stats</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Program 4 -->
+      <article class="program" id="p-4" tabindex="0" aria-labelledby="p4-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">🧠</div>
+          <div>
+            <div class="program-title" id="p4-title">Counseling & Psychosocial</div>
+            <div class="program-sub">Professional therapy & peer support groups.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>Trauma-informed counseling, group therapy, and resilience workshops delivered by accredited counselors. Confidential sessions and community-based peer support help reduce isolation and improve mental wellbeing.</p>
+          <div class="program-actions">
+            <div class="pill">Confidential</div>
+            <button class="btn-small" onclick="openProgramApply('Counseling & Psychosocial')">Request Support</button>
+            <button class="btn-ghost" onclick="showImpact('counseling')">Wellbeing Metrics</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Program 5 -->
+      <article class="program" id="p-5" tabindex="0" aria-labelledby="p5-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">🧑‍🏫</div>
+          <div>
+            <div class="program-title" id="p5-title">Mentorship</div>
+            <div class="program-sub">Long-term mentors and peer mentoring circles.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>We match care-leavers with vetted mentors who provide guidance on career, education, and life goals. Mentorship includes monthly sessions, goal tracking and network introductions.</p>
+          <div class="program-actions">
+            <div class="pill">1:1 Mentors</div>
+            <button class="btn-small" onclick="openProgramApply('Mentorship')">Become a Mentor</button>
+            <button class="btn-ghost" onclick="showImpact('mentorship')">Mentor Stories</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Program 6 -->
+      <article class="program" id="p-6" tabindex="0" aria-labelledby="p6-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">🚀</div>
+          <div>
+            <div class="program-title" id="p6-title">Entrepreneurship Support</div>
+            <div class="program-sub">Microgrants, coaching and market access.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>We provide seed microgrants, business training, bookkeeping support and market linkages for young entrepreneurs. A lightweight incubator helps early ventures scale sustainably.</p>
+          <div class="program-actions">
+            <div class="pill">Grants & Coaching</div>
+            <button class="btn-small" onclick="openProgramApply('Entrepreneurship Support')">Apply for Grant</button>
+            <button class="btn-ghost" onclick="showImpact('entrepreneurship')">Success Cases</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Program 7 -->
+      <article class="program" id="p-7" tabindex="0" aria-labelledby="p7-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">🤝</div>
+          <div>
+            <div class="program-title" id="p7-title">Advocacy & Partnerships</div>
+            <div class="program-sub">Policy work & NGO partnerships for sustainable change.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>We advocate for better care-leaver policies with government and civil society partners. Our partnerships focus on housing rights, vocational opportunities and data-driven policy briefs.</p>
+          <div class="program-actions">
+            <div class="pill">Policy & Partners</div>
+            <button class="btn-small" onclick="openProgramApply('Advocacy & Partnerships')">Partner With Us</button>
+            <button class="btn-ghost" onclick="showImpact('advocacy')">Policy Briefs</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Program 8 -->
+      <article class="program" id="p-8" tabindex="0" aria-labelledby="p8-title" role="article">
+        <div class="program-top">
+          <div class="program-icon" aria-hidden="true">💡</div>
+          <div>
+            <div class="program-title" id="p8-title">Income Generating Activities</div>
+            <div class="program-sub">Social enterprises & cooperatives to provide stable income.</div>
+          </div>
+        </div>
+        <div class="program-body">
+          <p>Small-scale enterprises and cooperative projects (urban farming, crafts, digital freelancing hubs) that provide steady income streams and on-the-job training.</p>
+          <div class="program-actions">
+            <div class="pill">Sustainable Income</div>
+            <button class="btn-small" onclick="openProgramApply('Income Generating Activities')">Join a Project</button>
+            <button class="btn-ghost" onclick="showImpact('income')">Project Outcomes</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Callout -->
+    <div class="callout" role="note" aria-live="polite" aria-atomic="true">
+      <div>
+        <p>Want these programs to reach more young adults? Partner, sponsor or volunteer today — every action turns a life around.</p>
+        <div style="font-size:.9rem;color:var(--muted); margin-top:6px">Contact our programs team for partnership packages and impact reports.</div>
+      </div>
+      <div class="call-cta">
+        <button class="cta-btn" onclick="location.href='get-involved.html'">Get Involved</button>
+        <button class="cta-ghost" onclick="location.href='contact.html'">Contact Programs</button>
+      </div>
+    </div>
+
+    <!-- Hidden anchor for volunteer CTA -->
+    <div id="cta-vol" style="height:1px; margin-top:20px;"></div>
+  </main>
+
+  <!-- Lightweight modal / form template (reused) -->
+  <div id="applyModal" class="modal-root" style="position:fixed; inset:0; z-index:2200; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.62);">
+    <div style="width:95%;max-width:560px;background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border-radius:16px; border:1px solid rgba(255,255,255,0.12); padding:18px; box-shadow:0 18px 60px rgba(0,0,0,0.6);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <strong id="applyTitle" style="font-size:1.05rem;color:var(--vanilla)">Program Application</strong>
+        <button onclick="closeApply()" aria-label="Close application" style="background:transparent;border:none;color:var(--vanilla);font-size:1.4rem;cursor:pointer">×</button>
+      </div>
+      <form id="applyForm" onsubmit="submitApply(event)">
+        <div style="display:grid;gap:10px;">
+          <input name="program" type="hidden" />
+          <label style="display:block;color:var(--muted);font-weight:700;font-size:.85rem">Full name *</label>
+          <input name="name" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#fff" placeholder="Jane Doe" />
+          <label style="display:block;color:var(--muted);font-weight:700;font-size:.85rem">Phone or Email *</label>
+          <input name="contact" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#fff" placeholder="+254..." />
+          <label style="display:block;color:var(--muted);font-weight:700;font-size:.85rem">Message (optional)</label>
+          <textarea name="message" rows="4" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#fff" placeholder="Tell us why you'd like to join this program"></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+            <button type="button" onclick="closeApply()" style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--vanilla);">Cancel</button>
+            <button type="submit" style="padding:10px 14px;border-radius:10px;border:none;background:var(--sun-orange);color:#fff;font-weight:800;">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // ===== Dropdown Menu Toggle =====
+  const menuIcon = document.getElementById('menuIcon');
+  const dropdown = document.getElementById('dropdown');
+  menuIcon.addEventListener('click', () => {
+    const active = dropdown.classList.toggle('active');
+    menuIcon.setAttribute('aria-expanded', String(active));
+    dropdown.setAttribute('aria-hidden', String(!active));
+  });
+  // close dropdown on outside click
+  document.addEventListener('click', (e) => {
+    if (!menuIcon.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.remove('active');
+      menuIcon.setAttribute('aria-expanded', 'false');
+      dropdown.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  // ===== Expand / Collapse Cards =====
+  const programs = document.querySelectorAll('.program');
+  programs.forEach(card => {
+    // click to toggle
+    card.addEventListener('click', (e) => {
+      // prevent toggling when clicking a CTA button inside
+      if (e.target.closest('button')) return;
+      card.classList.toggle('expanded');
+      // collapse siblings for tidy behavior
+      if (card.classList.contains('expanded')) {
+        programs.forEach(sib => { if (sib !== card) sib.classList.remove('expanded') });
+      }
+    });
+
+    // keyboard accessibility
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault(); card.click();
+      }
+      if (e.key === 'Escape') card.classList.remove('expanded');
+    });
+  });
+
+  // ===== Modal (apply) handling =====
+  const applyModal = document.getElementById('applyModal');
+  const applyTitle = document.getElementById('applyTitle');
+  const applyForm = document.getElementById('applyForm');
+
+  function openProgramApply(programName) {
+    applyForm.program.value = programName;
+    applyTitle.textContent = `Apply — ${programName}`;
+    applyModal.style.display = 'flex';
+    // focus first input
+    setTimeout(() => applyForm.name.focus(), 120);
+  }
+  function closeApply(){
+    applyModal.style.display = 'none';
+    applyForm.reset();
+  }
+  function submitApply(e){
+    e.preventDefault();
+    // simple client-side "send" simulation; replace with real AJAX / API integration
+    const data = {
+      program: applyForm.program.value,
+      name: applyForm.name.value,
+      contact: applyForm.contact.value,
+      message: applyForm.message.value
+    };
+    // For real app: send to backend via fetch
+    console.log('Application submitted', data);
+    // UX: quick success
+    applyModal.querySelector('div > div > strong').textContent = 'Thanks — application received';
+    setTimeout(closeApply, 1600);
+    // Optionally show a toast (light)
+    showToast('Your application was submitted. We will contact you soon.');
+  }
+
+  // ===== Small toast utility =====
+  function showToast(msg){
+    const t = document.createElement('div');
+    t.textContent = msg; t.setAttribute('role','status');
+    Object.assign(t.style, {
+      position:'fixed', bottom:'22px', left:'50%', transform:'translateX(-50%)', zIndex:2400,
+      background:'linear-gradient(90deg,var(--sun-orange),#FF9A5E)', color:'#fff', padding:'10px 16px', borderRadius:'12px',
+      boxShadow:'0 10px 30px rgba(0,0,0,0.5)', fontWeight:700, opacity:0, transition:'opacity .3s'
+    });
+    document.body.appendChild(t);
+    requestAnimationFrame(()=> t.style.opacity=1);
+    setTimeout(()=> { t.style.opacity=0; setTimeout(()=> t.remove(),300) }, 2300);
+  }
+
+  // ===== Impact placeholders (show small modal or alert) =====
+  function showImpact(topic){
+    // In production replace with real modal content / charts
+    const map = {
+      housing:'Over 400 transitional stays provided last year, average 7 months support',
+      skills:'500+ bootcamp graduates; 68% found internships in 3 months',
+      jobs:'Placement rate 54% within 90 days; employers supported onboarding',
+      counseling:'90% reporting improved wellbeing after 3 sessions',
+      mentorship:'300 active mentor-mentee matches across programs',
+      entrepreneurship:'75 small grants disbursed; 40% sustained beyond 12 months',
+      advocacy:'Policy brief led to national roundtable with ministry',
+      income:'5 cooperatives formed, average monthly income +KES 8,400'
+    };
+    showToast(map[topic] || 'Impact data is being updated.');
+  }
+
+  // Small keyboard shortcut: press "A" to focus first program (developer convenience)
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'a' && !/input|textarea/i.test(document.activeElement.tagName)) {
+      const first = document.querySelector('.program');
+      if (first) first.focus();
+    }
+  });
+
+  // Expose openProgramApply to global scope for inline onclick handlers
+  window.openProgramApply = openProgramApply;
+  window.closeApply = closeApply;
+  window.submitApply = submitApply;
+  window.showImpact = showImpact;
+</script>
+</body>
+</html>

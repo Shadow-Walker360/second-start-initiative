@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Start Initiative - Home</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    background: #000;
+    color: #fff;
+}
+
+/* COLOR PALETTE */
+:root {
+    --deep-olive: #28443f;
+    --lemon: #f2fd7d;
+    --vanilla: #fff3c2;
+    --orange: #ff8a00;
+    --red: #e63946;
+    --sea-mist: #b7e1d1;
+    --cool-teal: #3db8ad;
+}
+
+/* BACKGROUND */
+.bg-image {
+    position: fixed;
+    inset: 0;
+    background: url('pic1.jpg') center/cover no-repeat;
+    z-index: -3;
+    animation: bgZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+.bg-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(circle at 20% 20%, rgba(61,184,173,0.25), transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(255,138,0,0.25), transparent 60%);
+    animation: gradientShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes gradientShift {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(25deg); }
+}
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+}
+
+/* FLOATING PARTICLES */
+.particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0.1; }
+    100% { transform: translateY(-200vh); opacity: 0; }
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1rem 2%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2000;
+    background: rgba(255,255,255,0.06);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--lemon), var(--cool-teal), var(--orange));
+    -webkit-background-clip: text;
+    background-clip: var(--cool-teal);
+    -webkit-text-fill-color: transparent;
+}
+
+/* 3 DOT MENU */
+.menu-icon {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+}
+.menu-icon span {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--vanilla);
+    transition: .3s;
+}
+.menu-icon:hover span {
+    background: var(--cool-teal);
+    transform: scale(1.3);
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: absolute;
+    right: 5%;
+    top: 70px;
+    width: 230px;
+    background: rgba(255,255,255,0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border-radius: 12px;
+    padding: 1rem 0;
+    border: 1px solid rgba(255,255,255,0.25);
+    opacity: 0; visibility: hidden;
+    transform: translateY(-10px);
+    transition: .3s;
+}
+.dropdown.active {
+    opacity: 1; visibility: visible; transform: translateY(0);
+}
+.dropdown a {
+    display: block;
+    padding: 1rem 1.6rem;
+    color: var(--vanilla);
+    text-decoration: none;
+    transition: .3s;
+}
+.dropdown a:hover {
+    background: rgba(61,184,173,0.22);
+    padding-left: 2.1rem;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 100vh;
+    padding-top: 8rem;
+    text-align: center;
+}
+
+.hero-content {
+    background: rgba(255,255,255,0.06);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.15);
+    max-width: 900px;
+    margin: auto;
+    padding: 3rem;
+    border-radius: 28px;
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+    font-size: 3.4rem;
+    background: linear-gradient(135deg, var(--orange), var(--lemon), var(--cool-teal));
+    -webkit-background-clip: text;
+    background-clip: var(--cool-teal);
+    -webkit-text-fill-color: transparent;
+}
+
+/* TYPING EFFECT */
+.typing-box {
+    margin-top: 1.4rem;
+    height: 32px;
+    font-size: 1.3rem;
+    font-weight: 300;
+    opacity: 0.95;
+}
+.cursor {
+    display: inline-block;
+    width: 3px;
+    height: 22px;
+    background: var(--lemon);
+    margin-left: 4px;
+    animation: blink .7s infinite;
+}
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* IMPACT BAR */
+.impact-bar {
+    margin: 3rem auto;
+    padding: 1.3rem 2rem;
+    max-width: 850px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 18px;
+    border-left: 4px solid var(--cool-teal);
+    -webkit-backdrop-filter: brightness(1.2) blur(20px);
+    backdrop-filter: blur(20px);
+    font-size: 1.15rem;
+}
+
+/* QUOTE */
+.quote {
+    margin: 2rem auto;
+    font-style: italic;
+    opacity: 0.85;
+    max-width: 700px;
+}
+
+/* STATS */
+.stats {
+    margin-top: 3rem;
+    display: flex; gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.stat-card {
+    background: rgba(255,255,255,0.09);
+    -webkit-backdrop-filter: blur();
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 2rem 3rem;
+    text-align: center;
+    transition: .3s;
+}
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cool-teal);
+    box-shadow: 0 8px 30px rgba(61,184,173,0.25);
+}
+.stat-number { font-size: 3rem; color: var(--cool-teal); }
+
+/* CTA TEXT */
+.cta-line {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+    opacity: 0.9;
+}
+
+/* DONATE & JOIN BUTTONS */
+.action-buttons {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Heart */
+.donate-btn {
+    width: 160px;
+    height: 160px;
+    clip-path: path('M90,150 C90,150 20,110 20,70 C20,45 35,30 50,30 C65,30 80,40 90,55 C100,40 115,30 130,30 C145,30 160,45 160,70 C160,110 90,150 90,150 Z');
+    background: linear-gradient(135deg, var(--red), var(--orange));
+    display: flex;
+    justify-content: center; align-items: center;
+    cursor: pointer;
+    border: none;
+    transition: .4s;
+    box-shadow: 0 10px 40px rgba(255,80,80,0.35);
+}
+.donate-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Ribbon */
+.join-btn {
+    padding: 1.3rem 3rem;
+    background: linear-gradient(135deg, var(--cool-teal), var(--sea-mist));
+    border-radius: 14px;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+.join-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 10px 35px rgba(61,184,173,0.35);
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+    margin-top: 3rem;
+    font-size: 1.4rem;
+    opacity: 0.7;
+    animation: bounce 1.6s infinite;
+}
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* MODALS */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+.modal.active { display: flex; }
+
+.modal-content {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur();
+    backdrop-filter: blur(25px);
+    width: 90%;
+    max-width: 500px;
+    padding: 2rem;
+}
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--lemon);
+    font-size: 2rem;
+    float: right;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-image"></div>
+<div class="bg-gradient"></div>
+<div class="bg-overlay"></div>
+
+<!-- PARTICLES -->
+<script>
+for(let i=0;i<25;i++){
+    let p=document.createElement("div");
+    p.classList.add("particle");
+    p.style.left=Math.random()*100+"%";
+    p.style.top=Math.random()*100+"%";
+    p.style.animationDuration=(10+Math.random()*20)+"s";
+    p.style.opacity=0.06+Math.random()*0.1;
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">SSI</div>
+    <div class="menu-icon" id="menuIcon">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- DROPDOWN -->
+<div class="dropdown" id="dropdown">
+    <a href="home.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="get-involved.html">Get Involved</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Second Start Initiative</h1>
+
+        <!-- TYPING -->
+        <div class="typing-box">
+            <span id="typedText"></span><span class="cursor"></span>
+        </div>
+
+        <!-- IMPACT BAR -->
+        <div class="impact-bar">
+            Over <b>1,200 lives touched</b>, <b>500 young adults supported</b>, and growing every year.
+        </div>
+
+        <!-- QUOTE -->
+        <div class="quote">
+            “Every young adult deserves a safe landing and a hopeful new beginning.”
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="livesChanged">0</div>
+                <div>Lives Changed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="trustedBy">0</div>
+                <div>Trusted By</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="programs">0</div>
+                <div>Active Programs</div>
+            </div>
+        </div>
+
+        <!-- CTA LINE -->
+        <div class="cta-line">Be part of their second chance.</div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons">
+            <button class="donate-btn" id="donateBtn"><span>Donate</span></button>
+            <button class="join-btn" id="joinBtn">Join Us</button>
+        </div>
+
+        <!-- SCROLL INDICATOR -->
+        <div class="scroll-indicator">⬇</div>
+
+    </div>
+</section>
+
+<!-- DONATE MODAL -->
+<div class="modal" id="donateModal">
+    <div class="modal-content">
+        <button class="close-btn" id="closeDonate">&times;</button>
+        <h2>Support Our Mission</h2>
+        <p style="margin-top:1rem;opacity:.85;">Donation form coming soon.</p>
+    </div>
+</div>
+
+<!-- JOIN MODAL -->
+<div class="modal" id="joinModal">
+    <div class="modal-content">
+        <button class="close-btn" id="closeJoin">&times;</button>
+        <h2>Join SSI</h2>
+        <p style="margin-top:1rem;opacity:.85;">Membership form coming soon.</p>
+    </div>
+</div>
+
+<script>
+/* MENU */
+const menuIcon=document.getElementById("menuIcon");
+const dropdown=document.getElementById("dropdown");
+menuIcon.onclick=()=> dropdown.classList.toggle("active");
+document.addEventListener("click",e=>{
+    if(!menuIcon.contains(e.target)&&!dropdown.contains(e.target))
+        dropdown.classList.remove("active");
+});
+
+/* COUNTERS */
+function animateCounter(id,target,duration){
+    const el=document.getElementById(id);
+    let current=0;
+    const inc=target/(duration/16);
+    const timer=setInterval(()=>{
+        current+=inc;
+        if(current>=target){
+            el.textContent=target+"+";
+            clearInterval(timer);
+        } else el.textContent=Math.floor(current);
+    },16);
+}
+window.onload=()=>{
+    animateCounter("livesChanged",500,2000);
+    animateCounter("trustedBy",1200,2200);
+    animateCounter("programs",8,1500);
+};
+
+/* MODALS */
+const donateBtn=document.getElementById("donateBtn");
+const joinBtn=document.getElementById("joinBtn");
+const donateModal=document.getElementById("donateModal");
+const joinModal=document.getElementById("joinModal");
+const closeDonate=document.getElementById("closeDonate");
+const closeJoin=document.getElementById("closeJoin");
+
+donateBtn.onclick=()=>donateModal.classList.add("active");
+joinBtn.onclick=()=>joinModal.classList.add("active");
+closeDonate.onclick=()=>donateModal.classList.remove("active");
+closeJoin.onclick=()=>joinModal.classList.remove("active");
+
+window.onclick=e=>{
+    if(e.target===donateModal) donateModal.classList.remove("active");
+    if(e.target===joinModal) joinModal.classList.remove("active");
+};
+
+/* TYPING EFFECT */
+const textArray=[
+    "Empowering young adults transitioning out of children's homes...",
+    "Restoring dignity, hope, and stability...",
+    "Creating equal opportunities for growth...",
+    "Because everyone deserves a second start..."
+];
+let tIndex=0, charIndex=0, typingSpeed=60;
+
+function type(){
+    if(charIndex<textArray[tIndex].length){
+        document.getElementById("typedText").textContent+=textArray[tIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(type,typingSpeed);
+    } else {
+        setTimeout(()=> erase(), 2200);
+    }
+}
+
+function erase(){
+    if(charIndex>0){
+        let txt=textArray[tIndex].substring(0,charIndex-1);
+        document.getElementById("typedText").textContent=txt;
+        charIndex--;
+        setTimeout(erase,40);
+    } else {
+        tIndex=(tIndex+1)%textArray.length;
+        setTimeout(type,400);
+    }
+}
+
+type();
+</script>
+
+</body>
+</html>

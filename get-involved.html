@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Second Start Initiative — Get Involved</title>
+<style>
+  :root{
+    --deep-olive: #28443f;
+    --lemon-yellow: #F6E78B;
+    --vanilla: #F3E6C9;
+    --sun-orange: #FF6B35;
+    --brick-red: #D64545;
+    --sea-mist: #78C2B6;
+    --cool-teal: #2FB5A3;
+    --glass-bg: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.12);
+    --muted: rgba(255,255,255,0.7);
+    --text-strong: rgba(255,255,255,0.95);
+    --shadow: 0 14px 40px rgba(6,8,7,0.6);
+    --radius-lg: 18px;
+    --ease: cubic-bezier(.2,.9,.3,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:#000; color:#fff; -webkit-font-smoothing:antialiased;
+  }
+
+  /* Background */
+  .bg{ position:fixed; inset:0; z-index:-3; background: url('pic2.jpg') center/cover no-repeat; filter: brightness(0.6) saturate(0.9); }
+  .bg-overlay{ position:fixed; inset:0; z-index:-2; background: linear-gradient(180deg, rgba(10,15,12,0.18), rgba(0,0,0,0.55)); }
+
+  /* Navbar */
+  nav{ position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:1rem 3.5%; gap:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); -webkit-backdrop-filter: blur(18px);; backdrop-filter: blur(18px); border-bottom:1px solid var(--glass-border); box-shadow: var(--shadow);
+  }
+  .logo{ display:flex; align-items:center; gap:.75rem; font-weight:800; }
+  .logo-mark{ width:44px;height:44px;border-radius:12px; background: linear-gradient(135deg,var(--cool-teal),var(--deep-olive)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; }
+  .logo-text{ color:var(--vanilla); font-size:1rem; }
+  .menu-icon{ position:relative; display:flex; align-items:center; gap:8px; cursor:pointer; padding:8px; border-radius:12px; background: rgba(255,255,255,0.02); }
+  .menu-icon span{ width:7px;height:7px;border-radius:50%; background:#fff; display:block; }
+  .dropdown{ position:absolute; top:70px; right:3.5%; min-width:220px; background: var(--glass-bg); border:1px solid var(--glass-border); border-radius:12px; padding:.5rem 0; opacity:0; transform:translateY(-8px) scale(.98); pointer-events:none; transition: all .18s var(--ease); z-index:1100; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  .dropdown.active{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+  .dropdown a{ display:block; padding:.6rem 1rem; text-decoration:none; color:var(--muted); font-weight:700; }
+  .dropdown a:hover{ color:var(--sun-orange); background: rgba(255,255,255,0.02) }
+
+  /* Header */
+  header{ padding:6.8rem 6% 1.2rem; display:flex; justify-content:center; }
+  .hero{ width:100%; max-width:1160px; border-radius:20px; padding:22px; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border:1px solid var(--glass-border); box-shadow: var(--shadow); display:flex; gap:18px; align-items:center; justify-content:space-between; }
+  .hero-left h1{ font-size:1.8rem; color:var(--vanilla); margin-bottom:.4rem; }
+  .hero-left p{ color:var(--muted); font-size:1rem; margin-bottom:8px; }
+  .hero-actions{ display:flex; gap:10px; align-items:center; }
+
+  .btn-primary{ padding:.75rem 1rem; border-radius:12px; border:none; cursor:pointer; font-weight:900; background: linear-gradient(135deg,var(--sun-orange), #FF9A5E); color:#fff; box-shadow: 0 10px 30px rgba(255,107,53,0.16); transition: transform .18s var(--ease); }
+  .btn-ghost{ padding:.6rem .9rem; border-radius:10px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--vanilla); cursor:pointer; }
+
+  /* Twin columns */
+  .layout{ max-width:1160px; margin:18px auto; display:grid; grid-template-columns: 1fr 380px; gap:20px; padding:0 6%; }
+  @media (max-width:1024px){ .layout{ grid-template-columns: 1fr; } .aside{ order:2 } }
+
+  /* Membership cards */
+  .cards{ display:grid; gap:14px; }
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border:1px solid var(--glass-border); border-radius:14px; padding:16px; box-shadow: 0 12px 30px rgba(6,8,7,0.5);
+  }
+  .card h3{ color:var(--vanilla); margin-bottom:6px; font-size:1.05rem; }
+  .card p{ color:var(--muted); font-size:.95rem; margin-bottom:10px; }
+  .tier{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; }
+  .price{ font-weight:900; color:var(--sun-orange); }
+
+  /* Volunteer form */
+  .volunteer{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.06); padding:16px; border-radius:12px; }
+  .field{ margin-bottom:10px; display:flex; flex-direction:column; gap:6px; }
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea{
+    padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:transparent; color:#fff; font-size:.95rem;
+  }
+  textarea{ min-height:100px; resize:vertical; }
+  .small{ font-size:.86rem; color:var(--muted); }
+
+  /* Partner panel */
+  .partner{ position:sticky; top:90px; padding:16px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01)); border:1px solid var(--glass-border); box-shadow: var(--shadow); }
+  .partner h4{ color:var(--vanilla); margin-bottom:8px; }
+  .partner p{ color:var(--muted); margin-bottom:12px; font-size:.95rem; }
+
+  /* Donation quick actions floating */
+  .float-actions{ position:fixed; right:18px; bottom:18px; display:flex; flex-direction:column; gap:12px; z-index:1300; }
+  .float-btn{ width:66px;height:66px;border-radius:50%; display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.5); cursor:pointer; border:none; }
+  .float-donate{ background: linear-gradient(135deg,#FF5E62,#FF0844); color:#fff; }
+  .float-join{ background: linear-gradient(135deg,var(--cool-teal),var(--deep-olive)); color:#fff; transform: rotate(-8deg) }
+
+  /* Modal */
+  .modal { display:none; position:fixed; inset:0; z-index:2200; align-items:center; justify-content:center; background: rgba(0,0,0,0.62); }
+  .modal.active{ display:flex; }
+  .modal-card{ width:94%; max-width:640px; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border-radius:12px; padding:18px; border:1px solid var(--glass-border); box-shadow: var(--shadow); }
+
+  /* small helpers */
+  .muted{ color:var(--muted) }
+  .center{ text-align:center }
+  .pill{ display:inline-block; padding:.35rem .6rem; border-radius:999px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); font-weight:800; color:var(--lemon-yellow); }
+
+  @media (max-width:720px){
+    .hero{ flex-direction:column; gap:12px; align-items:flex-start; padding:14px; }
+    .layout{ padding:0 4%; grid-template-columns:1fr; }
+    .partner{ position:static; order:1; }
+    .float-actions{ right:12px; bottom:12px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background and overlay -->
+  <div class="bg" role="img" aria-label="Get involved background image"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <div class="logo-mark">SSI</div>
+      <div>
+        <div class="logo-text">Second Start</div>
+        <div style="font-size:.73rem;color:var(--muted); margin-top:3px">Get Involved</div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button class="btn-ghost" onclick="location.href='programs.html'">Programs</button>
+      <div id="menuIcon" class="menu-icon" tabindex="0" role="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dropdown -->
+  <div id="dropdown" class="dropdown" role="menu" aria-hidden="true">
+    <a href="home.html" role="menuitem">Home</a>
+    <a href="about.html" role="menuitem">About</a>
+    <a href="programs.html" role="menuitem">Programs</a>
+    <a href="get-involved.html" role="menuitem">Get Involved</a>
+    <a href="testimonials.html" role="menuitem">Testimonials</a>
+    <a href="contact.html" role="menuitem">Contact</a>
+  </div>
+
+  <!-- Header hero -->
+  <header>
+    <div class="hero" role="banner" aria-labelledby="involved-title">
+      <div class="hero-left">
+        <h1 id="involved-title">Join the movement — give a second start</h1>
+        <p>Volunteer, partner, donate or become a member. Your time, skills or resources create pathways to independence for care leavers.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="openModal('donateModal')">Donate</button>
+          <button class="btn-ghost" onclick="document.getElementById('volunteer').scrollIntoView({behavior:'smooth'})">Volunteer</button>
+        </div>
+      </div>
+
+      <div style="text-align:right">
+        <div class="pill" aria-hidden="true">Trusted • Transparent • Local</div>
+        <div style="margin-top:10px;color:var(--muted)">Support options for individuals, corporates and community groups.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="layout" role="main">
+
+    <!-- Main column -->
+    <div>
+      <!-- Membership tiers -->
+      <section class="cards" aria-labelledby="membership-title">
+        <div class="card" id="membership">
+          <h3 id="membership-title">Membership Types</h3>
+          <p class="muted">Choose a way to formally support SSI — memberships help sustain programs and build accountability.</p>
+
+          <div style="display:grid; gap:12px; margin-top:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <strong>Founding Member</strong>
+                <div class="small muted">Lead donors and advisors</div>
+              </div>
+              <div class="tier">
+                <div class="price">KES 100,000+</div>
+                <button class="btn-primary" onclick="openJoinForm('Founding Member')">Join</button>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <strong>Ordinary Member</strong>
+                <div class="small muted">Active supporters & volunteers</div>
+              </div>
+              <div class="tier">
+                <div class="price">KES 5,000 / yr</div>
+                <button class="btn-primary" onclick="openJoinForm('Ordinary Member')">Join</button>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <strong>Honorary Member</strong>
+                <div class="small muted">Recognition-based membership</div>
+              </div>
+              <div class="tier">
+                <div class="price">Invitation</div>
+                <button class="btn-primary" onclick="openJoinForm('Honorary Member')">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Volunteer sign-up -->
+        <div class="card volunteer" id="volunteer" aria-labelledby="vol-title">
+          <h3 id="vol-title">Volunteer Sign-up</h3>
+          <p class="muted">Short-term and long-term volunteering across programs. We match based on skills and availability.</p>
+          <form id="volForm" onsubmit="submitVolunteer(event)" novalidate>
+            <div class="field">
+              <label class="small">Full name *</label>
+              <input type="text" name="name" required placeholder="Jane Doe" />
+            </div>
+            <div class="field">
+              <label class="small">Email or Phone *</label>
+              <input type="text" name="contact" required placeholder="jane@example.com or +254..." />
+            </div>
+            <div class="field">
+              <label class="small" for="avail">Availability *</label>
+              <select id="avail" name="avail" required title="Availability" aria-required="true">
+                <option value="">Select availability</option>
+                <option>Weekly (2-4 hrs)</option>
+                <option>Monthly (1 day)</option>
+                <option>Project-based</option>
+                <option>Remote / Virtual</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="small">Skills / Interests</label>
+              <input type="text" name="skills" placeholder="e.g., mentoring, teaching, admin, dev" />
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px">
+              <button type="button" class="btn-ghost" onclick="document.getElementById('volForm').reset()">Clear</button>
+              <button type="submit" class="btn-primary">Sign Up</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sponsorship & Corporate -->
+        <div class="card">
+          <h3>Corporate Partnerships</h3>
+          <p class="muted">Partner with us for employee volunteering days, sponsorship, procurement, or impact reporting.</p>
+          <div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+            <button class="btn-primary" onclick="openModal('partnerModal')">Partner With Us</button>
+            <button class="btn-ghost" onclick="openModal('sponsorModal')">Request Proposal</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Aside column -->
+    <aside class="aside">
+      <div class="partner">
+        <h4>Quick Donation</h4>
+        <p class="muted">One-off donations support urgent needs. Choose an amount or enter your own.</p>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="quickDonate(1000)">KES 1,000</button>
+          <button class="btn-primary" onclick="quickDonate(5000)">KES 5,000</button>
+          <button class="btn-primary" onclick="quickDonate(10000)">KES 10,000</button>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn-ghost" onclick="openModal('donateModal')">Custom Amount</button>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="partner">
+        <h4>Why your support matters</h4>
+        <p class="muted">Sustained membership and small donations improve program planning, create job training and enable transitional housing.</p>
+        <div style="margin-top:8px">
+          <div class="small muted">Impact highlights</div>
+          <ul style="margin-top:8px; color:var(--muted); list-style:disc; padding-left:18px;">
+            <li>Housing placements</li>
+            <li>500+ trained graduates</li>
+            <li>Microgrants & small businesses</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating actions (heart donate + ribbon join) -->
+  <div class="float-actions" aria-hidden="false">
+    <button class="float-btn float-donate" title="Donate" aria-label="Donate" onclick="openModal('donateModal')">❤</button>
+    <button class="float-btn float-join" title="Join" aria-label="Join" onclick="openJoinForm('Ordinary Member')">🏅</button>
+  </div>
+
+  <!-- Donate modal -->
+  <div id="donateModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:1.05rem;color:var(--vanilla)">Make a Donation</strong>
+        <button onclick="closeModal('donateModal')" style="background:transparent;border:none;color:var(--vanilla);font-size:1.4rem;cursor:pointer;">×</button>
+      </div>
+      <form id="donForm" onsubmit="submitDonate(event)">
+        <div class="field">
+          <label class="small">Full name *</label>
+          <input type="text" name="name" required placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label class="small">Email or Phone *</label>
+          <input type="text" name="contact" required placeholder="jane@example.com or +254..." />
+        </div>
+        <div class="field">
+          <label class="small">Amount (KES) *</label>
+          <input type="number" name="amount" required placeholder="1000" min="1" />
+        </div>
+        <div class="field">
+          <label class="small">Payment method</label>
+          <select name="method">
+            <option value="mpesa">M-Pesa</option>
+            <option value="bank">Bank Transfer</option>
+            <option value="card">Card (placeholder)</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+          <button type="button" class="btn-ghost" onclick="closeModal('donateModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Donate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Join modal -->
+  <div id="joinModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:1.05rem;color:var(--vanilla)">Join as Member</strong>
+        <button onclick="closeModal('joinModal')" style="background:transparent;border:none;color:var(--vanilla);font-size:1.4rem;cursor:pointer;">×</button>
+      </div>
+
+      <form id="joinForm" onsubmit="submitJoin(event)">
+        <input type="hidden" name="tier" />
+        <div class="field"><label class="small">Full name *</label><input type="text" name="name" required /></div>
+        <div class="field"><label class="small">Email or Phone *</label><input type="text" name="contact" required /></div>
+        <div class="field"><label class="small">City</label><input type="text" name="city" /></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn-ghost" onclick="closeModal('joinModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Apply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Partner modal -->
+  <div id="partnerModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="font-size:1.05rem;color:var(--vanilla)">Partner With SSI</strong>
+        <button onclick="closeModal('partnerModal')" style="background:transparent;border:none;color:var(--vanilla);font-size:1.4rem;cursor:pointer;">×</button>
+      </div>
+      <form id="partnerForm" onsubmit="submitPartner(event)">
+        <div class="field"><label class="small">Organization *</label><input type="text" name="org" required /></div>
+        <div class="field"><label class="small">Contact person *</label><input type="text" name="contact" required /></div>
+        <div class="field"><label class="small">Email / Phone *</label><input type="text" name="info" required /></div>
+        <div class="field"><label class="small">How would you like to partner?</label><textarea name="msg"></textarea></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn-ghost" onclick="closeModal('partnerModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // Dropdown toggle
+  const menuIcon = document.getElementById('menuIcon');
+  const dropdown = document.getElementById('dropdown');
+  menuIcon.addEventListener('click', () => {
+    const active = dropdown.classList.toggle('active');
+    menuIcon.setAttribute('aria-expanded', String(active));
+    dropdown.setAttribute('aria-hidden', String(!active));
+  });
+  document.addEventListener('click', (e) => {
+    if (!menuIcon.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.remove('active');
+      menuIcon.setAttribute('aria-expanded', 'false');
+      dropdown.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  // Modal helpers
+  function openModal(id){
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('active');
+    m.setAttribute('aria-hidden', 'false');
+    // focus first input
+    setTimeout(()=> {
+      const el = m.querySelector('input, select, textarea, button');
+      if (el) el.focus();
+    }, 160);
+  }
+  function closeModal(id){
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('active');
+    m.setAttribute('aria-hidden', 'true');
+    // minor reset where appropriate
+  }
+
+  // Quick donation
+  function quickDonate(amount){
+    // small UX confirmation
+    openModal('donateModal');
+    const form = document.getElementById('donForm');
+    form.amount.value = amount;
+  }
+
+  // Join form launcher
+  function openJoinForm(tier){
+    openModal('joinModal');
+    const form = document.getElementById('joinForm');
+    form.tier.value = tier;
+    // update title
+    const title = document.querySelector('#joinModal .modal-card strong');
+    if (title) title.textContent = `Join — ${tier}`;
+  }
+
+  // Volunteer submit
+  function submitVolunteer(e){
+    e.preventDefault();
+    const f = e.target;
+    const data = {
+      name: f.name.value.trim(),
+      contact: f.contact.value.trim(),
+      avail: f.avail.value,
+      skills: f.skills.value.trim()
+    };
+    // basic validation
+    if (!data.name || !data.contact || !data.avail){
+      return alert('Please fill required fields.');
+    }
+    console.log('Volunteer signup', data);
+    showToast('Thanks! Volunteer application received.');
+    f.reset();
+  }
+
+  // Donate submit
+  function submitDonate(e){
+    e.preventDefault();
+    const f = e.target;
+    const amount = Number(f.amount.value);
+    if (!f.name.value.trim() || !f.contact.value.trim() || !amount || amount <= 0){
+      return alert('Please fill required fields and enter a valid amount.');
+    }
+    // simulate payment flow
+    console.log('Donation', {
+      name: f.name.value.trim(), contact: f.contact.value.trim(), amount, method: f.method.value
+    });
+    showToast('Donation submitted — thank you!');
+    closeModal('donateModal');
+    f.reset();
+  }
+
+  // Join submit
+  function submitJoin(e){
+    e.preventDefault();
+    const f = e.target;
+    if (!f.name.value.trim() || !f.contact.value.trim()){
+      return alert('Please provide your name and contact.');
+    }
+    console.log('Join request', {
+      tier: f.tier.value || 'Ordinary', name: f.name.value.trim(), contact: f.contact.value.trim(), city: f.city.value
+    });
+    showToast('Membership application received. We will contact you soon.');
+    closeModal('joinModal');
+    f.reset();
+  }
+
+  // Partner submit
+  function submitPartner(e){
+    e.preventDefault();
+    const f = e.target;
+    if (!f.org.value.trim() || !f.contact.value.trim() || !f.info.value.trim()){
+      return alert('Please fill required fields.');
+    }
+    console.log('Partner', {
+      org: f.org.value.trim(), contact: f.contact.value.trim(), info: f.info.value.trim(), msg: f.msg.value.trim()
+    });
+    showToast('Thanks — partnership request received.');
+    closeModal('partnerModal');
+    f.reset();
+  }
+
+  // Small toast utility
+  function showToast(msg){
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style, {
+      position:'fixed', left:'50%', transform:'translateX(-50%)', bottom:'22px', zIndex:2400,
+      padding:'10px 14px', borderRadius:'10px', fontWeight:800,
+      background:'linear-gradient(90deg,var(--sun-orange),#FF9A5E)', color:'#fff', boxShadow:'0 12px 30px rgba(0,0,0,0.45)', opacity:0, transition:'opacity .2s'
+    });
+    document.body.appendChild(t);
+    requestAnimationFrame(()=> t.style.opacity=1);
+    setTimeout(()=> { t.style.opacity=0; setTimeout(()=> t.remove(),260) }, 2400);
+  }
+
+  // Close modal on outside click
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', (e) => {
+      if (e.target === m) {
+        m.classList.remove('active');
+        m.setAttribute('aria-hidden', 'true');
+      }
+    });
+  });
+
+  // Keyboard support for escape to close modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal.active').forEach(m => { m.classList.remove('active'); m.setAttribute('aria-hidden','true') });
+      dropdown.classList.remove('active');
+    }
+  });
+
+  // Expose a few helpers to global scope if needed
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+  window.quickDonate = quickDonate;
+  window.openJoinForm = openJoinForm;
+</script>
+</body>
+</html>

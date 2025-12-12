@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Start Initiative - Testimonials</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #f5f7fa;
+  color: #333;
+}
+
+h1.animated-headline {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 2rem 0 1rem 0;
+  position: relative;
+}
+h1.animated-headline::after {
+  content: '';
+  width: 0;
+  height: 4px;
+  background: #0aa;
+  display: block;
+  margin: 0 auto;
+  transition: width 1s ease-in-out;
+}
+h1.animated-headline.active::after { width: 220px; }
+
+/* Top Slideshow */
+.top-slideshow {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4fd1c5, #c7f0db, #ffd6a5, #fff3e0);
+}
+.top-slideshow img {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease, transform 1s ease;
+}
+.top-slideshow img.active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Glassmorphic divider */
+.glass-divider {
+    -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.2);
+  height: 50px;
+  margin: -5px 0;
+  border-radius: 25px 25px 0 0;
+}
+
+/* Bottom Testimonial Slideshow */
+.testimonial-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 3rem auto;
+  overflow: hidden;
+  position: relative;
+}
+.testimonial-slide {
+  display: flex;
+  transition: transform 1s ease;
+}
+.testimonial-card {
+  min-width: 30%;
+  margin: 0 15px;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.85);
+  border-radius: 15px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+.testimonial-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.testimonial-name { font-weight: 700; }
+.testimonial-title { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+.testimonial-text { font-size: 1rem; }
+
+/* Arrows */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: #0aa;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  z-index: 10;
+}
+.arrow.left { left: 0; }
+.arrow.right { right: 0; }
+
+@media(max-width: 900px){ .testimonial-card { min-width: 45%; } }
+@media(max-width: 600px){ .testimonial-card { min-width: 80%; margin: 0 10px; } }
+</style>
+</head>
+<body>
+
+<h1 class="animated-headline">Real Stories. Real Impact.</h1>
+
+<!-- Top Slideshow -->
+<div class="top-slideshow">
+  <img src="pic1.jpg" class="active" alt="Story 1">
+  <img src="pic2.jpg" alt="Story 2">
+  <img src="pic3.jpg" alt="Story 3">
+  <img src="pic4.jpg" alt="Story 4">
+  <img src="pic5.jpg" alt="Story 5">
+  <img src="pic6.jpg" alt="Story 6">
+  <img src="pic7.jpg" alt="Story 7">
+  <img src="pic8.jpg" alt="Story 8">
+  <img src="pic9.jpg" alt="Story 9">
+  <img src="pic10.jpg" alt="Story 10">
+  <img src="pic11.jpg" alt="Story 11">
+  <img src="pic12.jpg" alt="Story 12">
+  <img src="pic13.jpg" alt="Story 13">
+  <img src="pic14.jpg" alt="Story 14">
+</div>
+
+<div class="glass-divider"></div>
+
+<!-- Bottom Testimonial Slideshow -->
+<div class="testimonial-container">
+  <div class="arrow left">&#10094;</div>
+  <div class="testimonial-slide" id="testimonialSlide">
+    <!-- 15 testimonial cards go here -->
+    <div class="testimonial-card">
+      <img src="profile1.jpg" alt="Alice Johnson">
+      <div class="testimonial-name">Alice Johnson</div>
+      <div class="testimonial-title">Youth Graduate</div>
+      <div class="testimonial-text">“The Second Start Initiative completely changed my career path for the better.”</div>
+    </div>
+    <div class="testimonial-card">
+      <img src="profile2.jpg" alt="Mark Brown">
+      <div class="testimonial-name">Mark Brown</div>
+      <div class="testimonial-title">Program Mentor</div>
+      <div class="testimonial-text">“Supporting this initiative has been one of the most rewarding experiences of my life.”</div>
+    </div>
+    <div class="testimonial-card">
+      <img src="profile3.jpg" alt="Sofia Lee">
+      <div class="testimonial-name">Sofia Lee</div>
+      <div class="testimonial-title">Community Volunteer</div>
+      <div class="testimonial-text">“Every person here is committed to making a real difference, and it shows.”</div>
+    </div>
+  </div>
+<div class="testimonial-card">
+  <img src="profile1.jpg" alt="Alice Johnson">
+  <div class="testimonial-name">Alice Johnson</div>
+  <div class="testimonial-title">Youth Graduate</div>
+  <div class="testimonial-text">“The Second Start Initiative completely changed my career path for the better.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile2.jpg" alt="Mark Brown">
+  <div class="testimonial-name">Mark Brown</div>
+  <div class="testimonial-title">Program Mentor</div>
+  <div class="testimonial-text">“Supporting this initiative has been one of the most rewarding experiences of my life.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile3.jpg" alt="Sofia Lee">
+  <div class="testimonial-name">Sofia Lee</div>
+  <div class="testimonial-title">Community Volunteer</div>
+  <div class="testimonial-text">“Every person here is committed to making a real difference, and it shows.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile4.jpg" alt="David Kim">
+  <div class="testimonial-name">David Kim</div>
+  <div class="testimonial-title">Former Resident</div>
+  <div class="testimonial-text">“I never thought a program could give me so much hope and guidance.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile5.jpg" alt="Nina Patel">
+  <div class="testimonial-name">Nina Patel</div>
+  <div class="testimonial-title">Youth Graduate</div>
+  <div class="testimonial-text">“The mentorship and support helped me find my true passion.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile6.jpg" alt="James Carter">
+  <div class="testimonial-name">James Carter</div>
+  <div class="testimonial-title">Program Mentor</div>
+  <div class="testimonial-text">“Watching these young people grow and succeed is inspiring every day.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile7.jpg" alt="Lily Thompson">
+  <div class="testimonial-name">Lily Thompson</div>
+  <div class="testimonial-title">Community Volunteer</div>
+  <div class="testimonial-text">“This program is built on heart, not just processes.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile8.jpg" alt="Samuel Wong">
+  <div class="testimonial-name">Samuel Wong</div>
+  <div class="testimonial-title">Partner Organization Lead</div>
+  <div class="testimonial-text">“Partnering with Second Start Initiative has been seamless and impactful.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile9.jpg" alt="Emma Garcia">
+  <div class="testimonial-name">Emma Garcia</div>
+  <div class="testimonial-title">Youth Graduate</div>
+  <div class="testimonial-text">“I found a safe space to learn and grow that I never had before.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile10.jpg" alt="Michael Roberts">
+  <div class="testimonial-name">Michael Roberts</div>
+  <div class="testimonial-title">Program Mentor</div>
+  <div class="testimonial-text">“The initiative equips individuals with skills and confidence for life.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile11.jpg" alt="Sophia Nguyen">
+  <div class="testimonial-name">Sophia Nguyen</div>
+  <div class="testimonial-title">Former Resident</div>
+  <div class="testimonial-text">“I am now thriving thanks to the guidance and support I received here.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile12.jpg" alt="Ethan Davis">
+  <div class="testimonial-name">Ethan Davis</div>
+  <div class="testimonial-title">Community Volunteer</div>
+  <div class="testimonial-text">“Being part of this community has changed how I see the world.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile13.jpg" alt="Chloe Martinez">
+  <div class="testimonial-name">Chloe Martinez</div>
+  <div class="testimonial-title">Youth Graduate</div>
+  <div class="testimonial-text">“I can finally envision a future I thought was impossible before.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile14.jpg" alt="Ryan Wilson">
+  <div class="testimonial-name">Ryan Wilson</div>
+  <div class="testimonial-title">Partner Organization Lead</div>
+  <div class="testimonial-text">“This program is a benchmark for meaningful community impact.”</div>
+</div>
+
+<div class="testimonial-card">
+  <img src="profile15.jpg" alt="Maya Thompson">
+  <div class="testimonial-name">Maya Thompson</div>
+  <div class="testimonial-title">Program Mentor</div>
+  <div class="testimonial-text">“Every story here reflects real effort, care, and transformation.”</div>
+</div>
+    </div>  
+  <div class="arrow right">&#10095;</div>
+</div>
+
+<script>
+window.onload = () => document.querySelector('h1.animated-headline').classList.add('active');
+
+/* Top slideshow */
+const topImages = document.querySelectorAll('.top-slideshow img');
+let topIndex = 0;
+setInterval(() => {
+  topImages[topIndex].classList.remove('active');
+  topIndex = (topIndex + 1) % topImages.length;
+  topImages[topIndex].classList.add('active');
+}, 4000);
+
+/* Bottom testimonial slideshow */
+const slide = document.getElementById('testimonialSlide');
+const cards = document.querySelectorAll('.testimonial-card');
+let index = 0;
+
+const showNext = () => {
+  index = (index + 1) % cards.length;
+  slide.style.transform = `translateX(-${index*33.33}%)`;
+};
+const showPrev = () => {
+  index = (index - 1 + cards.length) % cards.length;
+  slide.style.transform = `translateX(-${index*33.33}%)`;
+};
+
+document.querySelector('.arrow.left').addEventListener('click', showPrev);
+document.querySelector('.arrow.right').addEventListener('click', showNext);
+
+setInterval(showNext, 6000);
+</script>
+
+</body>
+</html>
