@@ -83,28 +83,63 @@ body {
 }
 
 /* NAVBAR */
+/* NAVBAR */
 nav {
     position: fixed;
     top: 0;
     width: 100%;
-    padding: 1rem 2%;
+    height: 60px; /* thinner navbar */
+    padding: 0 2%; /* horizontal padding only */
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 2000;
+    z-index: 9999; /* ensure it’s above everything */
     background: rgba(255,255,255,0.06);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255,255,255,0.18);
 }
 
+/* Logo */
 .logo {
-    font-size: 1.8rem;
+    font-size: 1.6rem; /* slightly smaller to fit thin navbar */
     font-weight: 700;
     background: linear-gradient(135deg, var(--lemon), var(--cool-teal), var(--orange));
     -webkit-background-clip: text;
-    background-clip: var(--cool-teal);
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: absolute;
+    right: 2%; /* align with navbar padding */
+    top: 60px; /* just below navbar height */
+    width: 220px;
+    background: rgba(255,255,255,0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border-radius: 12px;
+    padding: 0.8rem 0;
+    border: 1px solid rgba(255,255,255,0.25);
+    opacity: 0; visibility: hidden;
+    transform: translateY(-10px);
+    transition: .3s;
+    z-index: 10000; /* very high so it’s always on top */
+}
+
+/* Ensure dropdown links are visible */
+.dropdown a {
+    display: block;
+    padding: 0.9rem 1.6rem;
+    color: var(--vanilla);
+    text-decoration: none;
+    transition: .3s;
+    z-index: 10001;
+}
+.dropdown a:hover {
+    background: rgba(61,184,173,0.22);
+    padding-left: 2.1rem;
 }
 
 /* 3 DOT MENU */
@@ -184,10 +219,11 @@ nav {
 .hero h1 {
     font-size: 3.4rem;
     background: linear-gradient(135deg, var(--orange), var(--lemon), var(--cool-teal));
-    -webkit-background-clip: text;
-    background-clip: var(--cool-teal);
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; /* keeps gradient inside text */
+    -webkit-text-fill-color: transparent; /* shows gradient instead of solid color */
+    background-clip: text; /* non-webkit browsers */
 }
+
 
 /* TYPING EFFECT */
 .typing-box {
